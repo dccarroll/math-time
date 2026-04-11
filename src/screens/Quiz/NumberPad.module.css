@@ -1,0 +1,53 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: transform 0.1s, filter 0.1s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:active {
+  transform: scale(0.92);
+  filter: brightness(0.85);
+}
+
+.key:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.go {
+  background: var(--btn-primary);
+  color: var(--btn-text);
+}
+
+.backspace {
+  font-size: 1.3rem;
+}
+
+@media (pointer: coarse) {
+  .key {
+    height: 88px;
+    font-size: 1.8rem;
+    border-radius: 16px;
+  }
+}

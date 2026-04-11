@@ -1,0 +1,37 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+  gap: 24px;
+}
+
+.title {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #FF0000, #FF8800, #FFEE00, #00CC44, #0088FF, #8800FF);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  color: var(--text-secondary);
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.rainbow {
+  font-size: 4rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

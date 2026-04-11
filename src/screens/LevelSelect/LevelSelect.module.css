@@ -1,0 +1,168 @@
+.screen {
+  width: 100%;
+  max-width: 600px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.rainbowArea {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.rainbowReviewBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg,
+    rgba(255,0,0,0.08),
+    rgba(255,136,0,0.08),
+    rgba(255,238,0,0.08),
+    rgba(0,204,68,0.08),
+    rgba(0,136,255,0.08),
+    rgba(136,0,255,0.08));
+  box-shadow: inset 0 0 0 2px rgba(136,0,255,0.25), 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.rainbowReviewBtn:active {
+  transform: scale(0.97);
+}
+
+.rainbowReviewIcon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.rainbowReviewText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rainbowReviewTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #FF0000, #FF8800, #FFEE00, #00CC44, #0088FF, #8800FF);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rainbowReviewDesc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.topBarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settingsBtn {
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  color: var(--text-secondary);
+  touch-action: manipulation;
+  line-height: 1;
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-secondary, rgba(0, 0, 0, 0.05));
+}
+
+.settingsRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.settingsAction {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn-secondary, #e0e0e0);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.settingsAction:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.settingsInput {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 2px solid var(--btn-secondary, #e0e0e0);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background: var(--bg-primary, #fff);
+  color: var(--text-primary);
+}
+
+.settingsError {
+  color: #e53935;
+  font-size: 0.8rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+}
+
+@media (min-width: 500px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

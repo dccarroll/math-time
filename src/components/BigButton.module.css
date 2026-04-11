@@ -1,0 +1,41 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.1s;
+  background: var(--btn-primary);
+  color: var(--btn-text);
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+.button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+.secondary {
+  background: var(--btn-secondary);
+  color: var(--btn-secondary-text);
+  border: 2px solid var(--btn-secondary-border);
+}
+
+.small {
+  padding: 10px 20px;
+  font-size: 1rem;
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

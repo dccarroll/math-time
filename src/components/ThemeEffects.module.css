@@ -1,0 +1,324 @@
+/* ============================================================
+   Shared
+   ============================================================ */
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ============================================================
+   RAINBOW — floating sparkles
+   ============================================================ */
+.rainbow .particle {
+  font-size: 1.8rem;
+  opacity: 0;
+  animation-name: sparkleFloat;
+  animation-duration: 6s;
+}
+.rainbow .particle:nth-child(1)  { left: 8%;  animation-delay: 0s;   animation-duration: 7s; }
+.rainbow .particle:nth-child(2)  { left: 22%; animation-delay: 1.2s; animation-duration: 6s; }
+.rainbow .particle:nth-child(3)  { left: 40%; animation-delay: 2.5s; animation-duration: 8s; }
+.rainbow .particle:nth-child(4)  { left: 55%; animation-delay: 0.8s; animation-duration: 5s; }
+.rainbow .particle:nth-child(5)  { left: 72%; animation-delay: 3.5s; animation-duration: 7s; }
+.rainbow .particle:nth-child(6)  { left: 88%; animation-delay: 1.8s; animation-duration: 6s; }
+.rainbow .particle:nth-child(7)  { left: 15%; animation-delay: 4.2s; animation-duration: 9s; }
+.rainbow .particle:nth-child(8)  { left: 65%; animation-delay: 5.0s; animation-duration: 7s; }
+
+@keyframes sparkleFloat {
+  0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { opacity: 0.7; }
+  85%  { opacity: 0.2; }
+  100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+}
+
+/* ============================================================
+   OCEAN — bubbles + fish + wave
+   ============================================================ */
+.ocean .particle {
+  opacity: 0;
+  animation-name: bubbleRise;
+}
+.ocean .particle:nth-child(1)  { left: 5%;  font-size: 0.6rem; animation-duration: 8s;  animation-delay: 0s; }
+.ocean .particle:nth-child(2)  { left: 15%; font-size: 0.9rem; animation-duration: 6s;  animation-delay: 1s; }
+.ocean .particle:nth-child(3)  { left: 30%; font-size: 0.5rem; animation-duration: 9s;  animation-delay: 2s; }
+.ocean .particle:nth-child(4)  { left: 45%; font-size: 0.8rem; animation-duration: 7s;  animation-delay: 0.5s; }
+.ocean .particle:nth-child(5)  { left: 60%; font-size: 0.6rem; animation-duration: 10s; animation-delay: 3s; }
+.ocean .particle:nth-child(6)  { left: 75%; font-size: 0.7rem; animation-duration: 6s;  animation-delay: 4s; }
+.ocean .particle:nth-child(7)  { left: 88%; font-size: 0.5rem; animation-duration: 8s;  animation-delay: 1.5s; }
+.ocean .particle:nth-child(8)  { left: 50%; font-size: 1.0rem; animation-duration: 7s;  animation-delay: 5s; }
+
+.ocean .fish {
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 0.5;
+  animation-name: fishSwim;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.ocean .fish:nth-child(9)  { top: 25%; animation-duration: 14s; animation-delay: 0s; }
+.ocean .fish:nth-child(10) { top: 55%; animation-duration: 18s; animation-delay: 4s; font-size: 1.2rem; }
+.ocean .fish:nth-child(11) { top: 75%; animation-duration: 12s; animation-delay: 7s; font-size: 1.4rem; }
+
+.ocean .wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 60px;
+  background: linear-gradient(transparent, rgba(14, 165, 233, 0.08));
+  animation: waveDrift 8s ease-in-out infinite;
+  border-radius: 40% 40% 0 0;
+}
+
+@keyframes bubbleRise {
+  0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.15; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes fishSwim {
+  0%   { left: -10%; transform: scaleX(1); }
+  45%  { left: 105%; transform: scaleX(1); }
+  50%  { left: 105%; transform: scaleX(-1); }
+  95%  { left: -10%; transform: scaleX(-1); }
+  100% { left: -10%; transform: scaleX(1); }
+}
+
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-25%); }
+}
+
+/* ============================================================
+   SPACE — stars + shooting stars + planets
+   ============================================================ */
+.space .star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.space .star:nth-child(1)  { top: 8%;  left: 12%; animation-delay: 0s; }
+.space .star:nth-child(2)  { top: 15%; left: 45%; animation-delay: 0.5s; }
+.space .star:nth-child(3)  { top: 5%;  left: 78%; animation-delay: 1s; }
+.space .star:nth-child(4)  { top: 30%; left: 25%; animation-delay: 1.5s; width: 2px; height: 2px; }
+.space .star:nth-child(5)  { top: 22%; left: 60%; animation-delay: 2s; }
+.space .star:nth-child(6)  { top: 45%; left: 90%; animation-delay: 0.3s; width: 2px; height: 2px; }
+.space .star:nth-child(7)  { top: 55%; left: 8%;  animation-delay: 2.5s; }
+.space .star:nth-child(8)  { top: 70%; left: 35%; animation-delay: 1.2s; width: 2px; height: 2px; }
+.space .star:nth-child(9)  { top: 80%; left: 70%; animation-delay: 0.8s; }
+.space .star:nth-child(10) { top: 40%; left: 50%; animation-delay: 1.8s; }
+.space .star:nth-child(11) { top: 60%; left: 82%; animation-delay: 0.1s; width: 2px; height: 2px; }
+.space .star:nth-child(12) { top: 12%; left: 92%; animation-delay: 2.2s; }
+
+.space .shootingStar {
+  position: absolute;
+  top: 10%;
+  left: -5%;
+  font-size: 1rem;
+  opacity: 0;
+  animation: shoot 8s linear infinite;
+}
+.space .shootingStar:nth-child(13) { animation-delay: 0s; top: 12%; }
+.space .shootingStar:nth-child(14) { animation-delay: 4s; top: 30%; font-size: 0.8rem; }
+
+.space .planet {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.25;
+  animation: orbitBob 12s ease-in-out infinite;
+}
+.space .planet:nth-child(15) { top: 15%; right: 8%; }
+.space .planet:nth-child(16) { bottom: 20%; left: 5%; font-size: 1.5rem; animation-delay: 3s; animation-duration: 15s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes shoot {
+  0%  { left: -5%; opacity: 0; transform: translateY(0) rotate(-15deg); }
+  2%  { opacity: 1; }
+  15% { left: 110%; opacity: 0; transform: translateY(30vh) rotate(-15deg); }
+  100% { left: 110%; opacity: 0; }
+}
+
+@keyframes orbitBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-15px) rotate(10deg); }
+}
+
+/* ============================================================
+   LEPRECHAUN — shamrocks + gold coins + pot of gold
+   ============================================================ */
+.leprechaun .particle {
+  opacity: 0;
+  animation-name: shamrockFall;
+}
+.leprechaun .particle:nth-child(1)  { left: 5%;  font-size: 1.2rem; animation-duration: 8s;  animation-delay: 0s; }
+.leprechaun .particle:nth-child(2)  { left: 18%; font-size: 0.9rem; animation-duration: 10s; animation-delay: 1.5s; }
+.leprechaun .particle:nth-child(3)  { left: 32%; font-size: 1.0rem; animation-duration: 7s;  animation-delay: 3s; }
+.leprechaun .particle:nth-child(4)  { left: 48%; font-size: 1.3rem; animation-duration: 9s;  animation-delay: 0.5s; }
+.leprechaun .particle:nth-child(5)  { left: 62%; font-size: 0.8rem; animation-duration: 11s; animation-delay: 2s; }
+.leprechaun .particle:nth-child(6)  { left: 78%; font-size: 1.1rem; animation-duration: 8s;  animation-delay: 4s; }
+.leprechaun .particle:nth-child(7)  { left: 90%; font-size: 0.9rem; animation-duration: 9s;  animation-delay: 1s; }
+.leprechaun .particle:nth-child(8)  { left: 42%; font-size: 1.0rem; animation-duration: 10s; animation-delay: 5s; }
+
+.leprechaun .goldCoin {
+  position: absolute;
+  font-size: 1rem;
+  opacity: 0;
+  animation: coinFloat 6s ease-in-out infinite;
+}
+.leprechaun .goldCoin:nth-child(9)  { left: 10%; animation-delay: 0s; }
+.leprechaun .goldCoin:nth-child(10) { left: 35%; animation-delay: 2s; }
+.leprechaun .goldCoin:nth-child(11) { left: 65%; animation-delay: 4s; }
+.leprechaun .goldCoin:nth-child(12) { left: 85%; animation-delay: 1s; }
+
+.leprechaun .potOfGold {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 2.5rem;
+  opacity: 0.3;
+  animation: potShimmer 4s ease-in-out infinite;
+}
+
+.leprechaun .leprechaunChar {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  font-size: 2.5rem;
+  opacity: 0.3;
+  animation: leprechaunDance 3s ease-in-out infinite;
+}
+
+@keyframes shamrockFall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(70vh) rotateY(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  50% { transform: translateY(30vh) rotateY(180deg); opacity: 0.4; }
+  90% { opacity: 0; }
+}
+
+@keyframes potShimmer {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%      { transform: scale(1.05); filter: brightness(1.3); }
+}
+
+@keyframes leprechaunDance {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-8px) rotate(-5deg); }
+  75%      { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* ============================================================
+   CANDY — falling sweets + sprinkle bg
+   ============================================================ */
+.candy .particle {
+  opacity: 0;
+  animation-name: candyFall;
+}
+.candy .particle:nth-child(1)  { left: 8%;  font-size: 1.2rem; animation-duration: 7s;  animation-delay: 0s; }
+.candy .particle:nth-child(2)  { left: 20%; font-size: 1.0rem; animation-duration: 9s;  animation-delay: 1s; }
+.candy .particle:nth-child(3)  { left: 35%; font-size: 1.3rem; animation-duration: 8s;  animation-delay: 2.5s; }
+.candy .particle:nth-child(4)  { left: 50%; font-size: 0.9rem; animation-duration: 10s; animation-delay: 0.5s; }
+.candy .particle:nth-child(5)  { left: 65%; font-size: 1.1rem; animation-duration: 7s;  animation-delay: 3s; }
+.candy .particle:nth-child(6)  { left: 80%; font-size: 1.0rem; animation-duration: 9s;  animation-delay: 1.5s; }
+.candy .particle:nth-child(7)  { left: 92%; font-size: 1.2rem; animation-duration: 8s;  animation-delay: 4s; }
+.candy .particle:nth-child(8)  { left: 42%; font-size: 1.1rem; animation-duration: 11s; animation-delay: 5s; }
+
+.candy .lollipop {
+  position: absolute;
+  font-size: 2.2rem;
+  opacity: 0.2;
+  animation: lollipopSpin 10s linear infinite;
+}
+.candy .lollipop:nth-child(9)  { top: 20%; left: 5%; }
+.candy .lollipop:nth-child(10) { bottom: 15%; right: 8%; animation-delay: 3s; animation-direction: reverse; }
+
+@keyframes candyFall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  50%  { opacity: 0.4; }
+  90%  { opacity: 0; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes lollipopSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   FOREST — fireflies + falling leaves + mushrooms
+   ============================================================ */
+.forest .firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fde047;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 3px rgba(253, 224, 71, 0.5);
+  animation: fireflyDrift 8s ease-in-out infinite;
+}
+.forest .firefly:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
+.forest .firefly:nth-child(2) { top: 40%; left: 70%; animation-delay: 2s; animation-duration: 10s; }
+.forest .firefly:nth-child(3) { top: 60%; left: 30%; animation-delay: 4s; animation-duration: 7s; }
+.forest .firefly:nth-child(4) { top: 25%; left: 85%; animation-delay: 1s; animation-duration: 9s; }
+.forest .firefly:nth-child(5) { top: 70%; left: 55%; animation-delay: 3s; animation-duration: 11s; }
+.forest .firefly:nth-child(6) { top: 50%; left: 10%; animation-delay: 5s; animation-duration: 8s; }
+
+.forest .leaf {
+  position: absolute;
+  opacity: 0;
+  animation: leafDrift 12s linear infinite;
+}
+.forest .leaf:nth-child(7)  { left: 10%; font-size: 1.2rem; animation-delay: 0s; }
+.forest .leaf:nth-child(8)  { left: 30%; font-size: 0.9rem; animation-delay: 3s; animation-duration: 10s; }
+.forest .leaf:nth-child(9)  { left: 55%; font-size: 1.1rem; animation-delay: 6s; animation-duration: 14s; }
+.forest .leaf:nth-child(10) { left: 80%; font-size: 1.0rem; animation-delay: 2s; animation-duration: 11s; }
+
+.forest .mushroom {
+  position: absolute;
+  bottom: 8px;
+  font-size: 2rem;
+  opacity: 0.3;
+}
+.forest .mushroom:nth-child(11) { left: 8%; }
+.forest .mushroom:nth-child(12) { right: 10%; font-size: 1.6rem; }
+
+@keyframes fireflyDrift {
+  0%   { transform: translate(0, 0); opacity: 0.2; }
+  25%  { transform: translate(20px, -15px); opacity: 0.8; }
+  50%  { transform: translate(-10px, -25px); opacity: 0.3; }
+  75%  { transform: translate(15px, -10px); opacity: 0.9; }
+  100% { transform: translate(0, 0); opacity: 0.2; }
+}
+
+@keyframes leafDrift {
+  0%   { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+  10%  { opacity: 0.5; }
+  50%  { transform: translateY(50vh) rotate(180deg) translateX(30px); opacity: 0.3; }
+  90%  { opacity: 0; }
+  100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); opacity: 0; }
+}
