@@ -2,11 +2,13 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const isCapacitorBuild = !!process.env.CAPACITOR_BUILD
+
 export default defineConfig({
-  base: '/math-time/',
+  base: isCapacitorBuild ? '/' : '/math-time/',
   plugins: [
     react(),
-    VitePWA({
+    ...isCapacitorBuild ? [] : [VitePWA({
       registerType: 'autoUpdate',
       manifest: {
         name: 'Math Time - Save the Rainbows!',
@@ -29,6 +31,6 @@ export default defineConfig({
           },
         ],
       },
-    }),
+    })],
   ],
 })

@@ -2,3 +2,7 @@ node_modules
 dist
 .DS_Store
 *.tsbuildinfo
+
+# iOS build artifacts
+ios/App/Pods
+ios/App/build
