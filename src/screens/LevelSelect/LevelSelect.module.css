@@ -158,7 +158,9 @@
   gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
-  padding-bottom: 16px;
+  /* contentInset: 'always' already lifts the WebView above the home
+     indicator; env() guards against any future config change. */
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 @media (min-width: 500px) {

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 2732 2732" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconBg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FFF6E8"/>
+      <stop offset="100%" stop-color="#FFE0B8"/>
+    </linearGradient>
+
+    <clipPath id="iconSquircle">
+      <rect x="966" y="966" width="800" height="800" rx="178" ry="178"/>
+    </clipPath>
+
+    <mask id="splashXmask">
+      <rect x="966" y="966" width="800" height="800" fill="black"/>
+      <g transform="translate(966 966) scale(0.78125)">
+        <line x1="285" y1="285" x2="739" y2="739" stroke="white" stroke-width="200" stroke-linecap="round"/>
+        <line x1="739" y1="285" x2="285" y2="739" stroke="white" stroke-width="200" stroke-linecap="round"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- App background -->
+  <rect width="2732" height="2732" fill="#fef9f0"/>
+
+  <!-- Icon, centered, 800x800 -->
+  <g clip-path="url(#iconSquircle)">
+    <rect x="966" y="966" width="800" height="800" fill="url(#iconBg)"/>
+
+    <!-- Sparkles, repositioned for the inset icon -->
+    <g transform="translate(966 966) scale(0.78125)">
+      <circle cx="160" cy="175" r="13" fill="#FFD93D"/>
+      <circle cx="870" cy="155" r="9"  fill="#FF5B5B"/>
+      <circle cx="140" cy="870" r="11" fill="#3F8EFC"/>
+      <circle cx="880" cy="880" r="8"  fill="#A066E8"/>
+    </g>
+
+    <!-- Rainbow-striped × -->
+    <g mask="url(#splashXmask)">
+      <rect x="966" y="1099" width="800" height="90" fill="#FF5B5B"/>
+      <rect x="966" y="1189" width="800" height="90" fill="#FF9F3F"/>
+      <rect x="966" y="1279" width="800" height="90" fill="#FFD93D"/>
+      <rect x="966" y="1369" width="800" height="90" fill="#5BC470"/>
+      <rect x="966" y="1459" width="800" height="90" fill="#3F8EFC"/>
+      <rect x="966" y="1549" width="800" height="90" fill="#A066E8"/>
+    </g>
+  </g>
+</svg>

@@ -5,7 +5,7 @@ import { CoinBadge } from '../../components/CoinBadge';
 import { BigButton } from '../../components/BigButton';
 import { TableCard } from './TableCard';
 import { RainbowSky } from './RainbowSky';
-import { exportState, importState } from '../../state/localStorage';
+import { exportState, importState } from '../../state/persistence';
 import styles from './LevelSelect.module.css';
 
 export function LevelSelect() {
